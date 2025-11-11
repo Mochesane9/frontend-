@@ -1,0 +1,38 @@
+.nav-pills .nav-link.active {
+  background-color: #0d6efd;
+  color: white;
+}
+
+.nav-pills .nav-link {
+  color: #6c757d;
+  border-radius: 0;
+  padding: 12px 20px;
+}
+
+.nav-pills .nav-link:hover {
+  background-color: #e9ecef;
+}
+
+.card {
+  border-radius: 8px;
+}
+
+.btn {
+  border-radius: 6px;
+}
+
+.table th {
+  border-top: none;
+  font-weight: 600;
+  color: #495057;
+}
+
+.modal-content {
+  border-radius: 8px;
+  border: none;
+}
+
+.alert {
+  border-radius: 8px;
+  border: none;
+}
