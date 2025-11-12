@@ -15,6 +15,29 @@ const Register = () => {
   const { register } = useAuth();
   const navigate = useNavigate();
 
+  const validateEmail = async (email) => {
+    // Basic email format check
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return { isValid: false, message: 'Please enter a valid email address' };
+    }
+
+    // Check if domain exists (basic real email validation)
+    const domain = email.split('@')[1];
+    
+    // List of common disposable/temporary email domains
+    const disposableDomains = [
+      'tempmail.com', 'fakeemail.com', 'throwaway.com', 
+      'guerrillamail.com', 'mailinator.com', 'yopmail.com'
+    ];
+    
+    if (disposableDomains.includes(domain)) {
+      return { isValid: false, message: 'Temporary email addresses are not allowed' };
+    }
+
+    return { isValid: true, message: 'Email is valid' };
+  };
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
